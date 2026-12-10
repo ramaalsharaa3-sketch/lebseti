@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f3ed">
+<title>LEBSETI | Your Personal AI Stylist</title>
+<style>
+:root{--bg:#f8f5ef;--paper:#fffdfa;--sand:#e9dfd2;--beige:#d8c5ae;--brown:#715443;--dark:#49392f;--muted:#927e6e;--line:#e9e0d5;--wine:#642d3a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--dark);font-family:Tahoma,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:76px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:10}
+.logo{font: bold 29px Georgia,serif;letter-spacing:2px;color:var(--brown)}.tag{font:10px Georgia,serif;letter-spacing:2px;color:var(--muted);margin-top:4px}
+.head-actions{display:flex;gap:10px}.circle{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:white;color:var(--brown)}
+.shell{display:grid;grid-template-columns:230px 1fr;max-width:1500px;margin:auto;min-height:calc(100vh - 76px)}
+aside{background:#f0e9df;padding:28px 17px;border-left:1px solid var(--line)}aside .eyebrow{margin:5px 12px 15px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:0;background:transparent;color:#725d4d;padding:13px 14px;border-radius:10px;margin:4px 0;font-size:14px}.nav:hover,.nav.active{background:var(--paper);color:var(--brown)}
+main{padding:34px 4%;min-width:0}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#987b63}.muted{color:var(--muted);font-size:13px;line-height:1.9}
+h1{font-size:30px;font-weight:500;margin:8px 0}h2{font-size:20px;font-weight:500;margin:0 0 14px}
+.page{display:none}.page.active{display:block}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:17px;overflow:hidden;margin:25px 0 30px;min-height:340px}
+.hero-copy{padding:40px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.hero-copy h2{font:36px/1.5 Georgia,serif;margin:12px 0;color:var(--dark)}
+.hero img{width:100%;height:100%;min-height:340px;object-fit:cover}
+.btn{border:0;border-radius:8px;background:var(--brown);color:white;padding:12px 19px;font-size:13px}.btn:hover{background:#583e30}.btn.secondary{background:white;color:var(--brown);border:1px solid #d9cbbb}.btn.small{padding:8px 12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow:hidden}.card img{width:100%;height:190px;object-fit:cover;display:block;background:#eee5da}.card-body{padding:13px}.card-body b{font-size:14px;font-weight:500}.card-body p{font-size:11px;color:var(--muted);margin:6px 0}
+.panel{padding:19px;margin:15px 0}.action-card{padding:20px;background:#eee5da;border:0;text-align:right;border-radius:13px;color:var(--dark)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.chip{padding:8px 15px;border:1px solid #dfd4c8;border-radius:30px;background:white;color:var(--brown);font-size:12px}.chip.active{background:var(--brown);color:white}
+.field{width:100%;padding:12px;border:1px solid #e4d9cd;background:white;border-radius:8px;margin:7px 0 15px;color:var(--dark)}
+label{font-size:12px;color:var(--muted)}.upload{border:1.5px dashed #c9b7a4;border-radius:12px;padding:28px;text-align:center;background:#faf7f2;display:block;cursor:pointer}.upload input{display:none}.preview{max-width:100%;max-height:200px;display:none;margin:12px auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.stat{padding:15px;text-align:center;background:white;border:1px solid var(--line);border-radius:11px}.stat b{font-size:23px;color:var(--brown);display:block}.stat span{font-size:11px;color:var(--muted)}
+.result{display:none}.outfit{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.outfit img{width:100%;height:310px;object-fit:cover;border-radius:12px}
+.avatar{height:390px;background:linear-gradient(145deg,#eadfd2,#faf5ed);border-radius:13px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.bottom{display:none}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:12px 20px;border-radius:30px;display:none;z-index:30;font-size:13px}
+@media(max-width:760px){header{height:67px;padding:0 17px}.shell{display:block}aside{display:none}main{padding:23px 16px 90px}.hero{grid-template-columns:1fr}.hero img{grid-row:1;height:230px;min-height:230px}.hero-copy{padding:24px}.hero-copy h2{font-size:29px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card img{height:145px}.two,.outfit{grid-template-columns:1fr}.bottom{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);justify-content:space-around;padding:10px 3px;z-index:12}.bottom button{border:0;background:none;color:var(--brown);font-size:10px;display:flex;flex-direction:column;gap:4px;align-items:center}.bottom button span{font-size:19px}.stats{gap:6px}}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.gallery-card{background:#fff;border:1px solid #e9e1d8;border-radius:16px;overflow:hidden;min-width:0}
+.gallery-card img{display:block;width:100%;height:270px;object-fit:cover;background:#eee}
+.gallery-info{padding:13px;display:flex;flex-direction:column;gap:7px}
+.gallery-info b{font-size:15px;color:#352d28}.gallery-info span{font-size:12px;color:#877b70}
+.gallery-info button{align-self:flex-start;border:0;background:#f1e9e1;color:#59483c;border-radius:20px;padding:8px 12px;cursor:pointer;font:inherit;font-size:12px}
+.season-chips{margin-top:22px}
+@media(max-width:850px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery-card img{height:230px}}
+@media(max-width:520px){.gallery-grid{gap:10px}.gallery-card img{height:190px}.gallery-info{padding:10px}.gallery-info b{font-size:13px}}
+
+
+.search-panel{background:#fffdfa;border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0;max-width:850px}
+.search-panel label{display:block;font-size:13px;margin:0 0 8px;color:var(--dark)}
+.search-panel textarea,.search-panel select{width:100%;border:1px solid #e4d9cd;border-radius:9px;background:white;padding:12px;color:var(--dark);outline-color:var(--beige)}
+.search-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+.search-note{font-size:11px;color:var(--muted);margin:12px 0 0}
+.style-results{max-width:1050px}.style-results h2{margin:25px 0 13px}
+.idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.idea-card{background:#fffdfa;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.idea-card img{width:100%;height:235px;object-fit:cover;display:block}
+.idea-copy{padding:13px}.idea-copy b{display:block;margin-bottom:6px}.idea-copy p{font-size:12px;color:var(--muted);line-height:1.8;margin:5px 0}
+.idea-copy button{border:0;border-radius:20px;padding:8px 12px;background:#f0e8df;color:var(--brown);font-size:12px}
+@media(max-width:800px){.search-fields{grid-template-columns:1fr}.idea-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.idea-card img{height:200px}}
+@media(max-width:480px){.idea-grid{grid-template-columns:1fr 1fr}.idea-card img{height:175px}.search-panel{padding:15px}}
+.live-results-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:15px 0 28px}
+.live-result{background:#fffdfa;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0}
+.live-result img{width:100%;height:210px;object-fit:cover;display:block;background:#eee5da}
+.live-result-body{padding:12px}.live-result a{color:var(--brown);text-decoration:none;font-weight:600;font-size:13px;line-height:1.7}.live-result p{font-size:12px;color:var(--muted);line-height:1.7;margin:7px 0}
+.live-source{font-size:10px;color:#987b63;margin-bottom:6px}
+@media(max-width:700px){.live-results-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.live-result img{height:165px}}
+
+</style>
+</head>
+<body>
+<header><div><div class="logo">LEBSETI</div><div class="tag">YOUR PERSONAL AI STYLIST</div></div><div class="head-actions"><button class="circle" onclick="go('favorites')" title="المفضلة">♡</button><button class="circle" onclick="go('profile')" title="حسابي">♙</button></div></header>
+<div class="shell">
+<aside><div class="eyebrow">MAIN MENU</div>
+<button class="nav active" data-page="home" onclick="go('home')">⌂　الرئيسية</button>
+<button class="nav" data-page="wardrobe" onclick="go('wardrobe')">♧　خزانتي</button>
+<button class="nav" data-page="gallery" onclick="go('gallery')">✿　معرض الأزياء</button>
+<button class="nav" data-page="search" onclick="go('search')">⌕　مساعد اللبس الذكي</button>
+<button class="nav" data-page="stylist" onclick="go('stylist')">✧　نسقي إطلالتي</button>
+<button class="nav" data-page="studio" onclick="go('studio')">▧　استوديو التنسيق</button>
+<button class="nav" data-page="tryon" onclick="go('tryon')">♙　غرفة التجربة</button>
+<button class="nav" data-page="calendar" onclick="go('calendar')">▦　التقويم</button>
+<button class="nav" data-page="favorites" onclick="go('favorites')">♡　المفضلة</button>
+<button class="nav" data-page="profile" onclick="go('profile')">⚙　حسابي</button>
+<div class="panel" style="margin-top:35px;background:#e8ded2;border:0"><div class="eyebrow">YOUR STYLE</div><p style="font:22px Georgia;margin:10px 0">Dress like you.</p><p class="muted">كل قطعة عندك، إلها أكثر من حكاية.</p></div>
+</aside>
+<main>
+<section class="page active" id="page-home"><div class="eyebrow">WELCOME TO LEBSETI</div><h1>صباح الأناقة ✨</h1><p class="muted">خزانتك الذكية ومساعدتك الشخصية في اختيار الإطلالة.</p>
+<div class="hero"><div class="hero-copy"><div class="eyebrow">LOOK OF THE DAY</div><h2>أناقة الشتاء<br>بلمسة دافئة</h2><p class="muted">اكتشفي تنسيقات تناسب ذوقك وقطع خزانتك.</p><button class="btn" onclick="go('stylist')">اكتشفي إطلالتك ←</button></div><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000&q=85" alt="إلهام أزياء"></div>
+<div class="section-head"><h2>ماذا تريدين اليوم؟</h2></div><div class="two"><button class="action-card" onclick="go('stylist')"><div style="font-size:26px">✧</div><b>نسقي لي إطلالة</b><p class="muted">اقتراحات تلقائية من خزانتك</p></button><button class="action-card" onclick="go('wardrobe')"><div style="font-size:26px">♧</div><b>اختاري قطعة</b><p class="muted">اختاري قطعة لنكمل تنسيقها</p></button></div>
+<div class="section-head"><h2>إلهام من عالم الموضة</h2></div><div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80"><div class="card-body"><b>ألوان الشتاء</b><p>دفء وأناقة</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80"><div class="card-body"><b>ستايل يومي</b><p>بساطة راقية</p></div></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=600&q=80"><div class="card-body"><b>تنسيق الألوان</b><p>اكتشفي تركيبات جديدة</p></div></div></div></section>
+
+<section class="page" id="page-wardrobe"><div class="eyebrow">MY DIGITAL CLOSET</div><h1>خزانتي</h1><p class="muted">اجمعي قطعك المفضلة في خزانة رقمية واحدة.</p><div class="stats"><div class="stat"><b id="itemCount">6</b><span>قطعة</span></div><div class="stat"><b id="favCount">0</b><span>إطلالة محفوظة</span></div><div class="stat"><b>∞</b><span>احتمالات تنسيق</span></div></div><button class="btn" onclick="go('add')">＋ أضيفي قطعة جديدة</button>
+<div class="chips"><button class="chip active" onclick="filter('الكل',this)">الكل</button><button class="chip" onclick="filter('بلايز',this)">بلايز</button><button class="chip" onclick="filter('بناطيل',this)">بناطيل</button><button class="chip" onclick="filter('جاكيتات',this)">جاكيتات</button><button class="chip" onclick="filter('أحذية',this)">أحذية</button><button class="chip" onclick="filter('حقائب',this)">حقائب</button></div>
+<div class="grid" id="clothes">
+<div class="card" data-cat="بناطيل"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500&q=80"><div class="card-body"><b>بنطلون بيج</b><p>بناطيل · بيج</p></div></div>
+<div class="card" data-cat="بلايز"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500&q=80"><div class="card-body"><b>كنزة شتوية</b><p>بلايز · كريمي</p></div></div>
+<div class="card" data-cat="جاكيتات"><img src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=500&q=80"><div class="card-body"><b>جاكيت أنيق</b><p>جاكيتات · بني</p></div></div>
+<div class="card" data-cat="أحذية"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500&q=80"><div class="card-body"><b>حذاء يومي</b><p>أحذية · فاتح</p></div></div>
+<div class="card" data-cat="حقائب"><img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500&q=80"><div class="card-body"><b>حقيبة بنية</b><p>حقائب · بني</p></div></div>
+<div class="card" data-cat="بلايز"><img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=500&q=80"><div class="card-body"><b>قميص كلاسيكي</b><p>بلايز · أبيض</p></div></div></div></section>
+
+<section class="page" id="page-add"><div class="eyebrow">ADD TO YOUR CLOSET</div><h1>إضافة قطعة جديدة</h1><p class="muted">ارفعي صورة القطعة وأضيفي تفاصيلها.</p><div class="panel"><label class="upload"><input id="file" type="file" accept="image/*" onchange="preview(this)"><div style="font-size:34px">＋</div><b>اضغطي لاختيار صورة</b><p class="muted">تصوير أو رفع من جهازك</p><img id="preview" class="preview"></label><label>اسم القطعة</label><input id="name" class="field" placeholder="مثلاً: بنطلون بيج"><div class="two"><div><label>التصنيف</label><select id="cat" class="field"><option>بلايز</option><option>بناطيل</option><option>جاكيتات</option><option>فساتين</option><option>أحذية</option><option>حقائب</option><option>إكسسوارات</option></select></div><div><label>اللون</label><select id="color" class="field"><option>بيج</option><option>أسود</option><option>أبيض</option><option>بني</option><option>عنابي</option><option>رمادي</option><option>أزرق</option></select></div></div><label>الموسم</label><select id="season" class="field"><option>كل المواسم</option><option>شتاء</option><option>صيف</option><option>ربيع</option><option>خريف</option></select><button class="btn" style="width:100%" onclick="addItem()">حفظ في خزانتي</button></div></section>
+
+<section class="page" id="page-stylist"><div class="eyebrow">PERSONAL STYLING</div><h1>نسقي إطلالتي ✨</h1><p class="muted">اختاري تفضيلاتك لنقترح لك إطلالة.</p><div class="panel"><label>نوع المناسبة</label><select id="occasion" class="field"><option>طلعة يومية</option><option>جامعة</option><option>دوام</option><option>عشاء</option><option>مناسبة رسمية</option><option>سفر</option></select><label>الستايل المفضل</label><select id="style" class="field"><option>كاجوال أنيق</option><option>كلاسيك</option><option>أنثوي</option><option>رسمي</option><option>رياضي</option></select><label>الموسم</label><select id="weather" class="field"><option>شتاء</option><option>ربيع</option><option>صيف</option><option>خريف</option></select><button class="btn" style="width:100%" onclick="generate()">✧ أنشئي إطلالتي</button></div><div class="panel result" id="result"><div class="eyebrow">STYLE INSPIRATION</div><div class="outfit"><img id="resultImg" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&q=85"><div><h2 id="resultTitle">إطلالة أنيقة</h2><p class="muted" id="resultText"></p><button class="btn small" onclick="saveLook()">♡ احفظي الإطلالة</button><button class="btn secondary small" style="margin-top:9px" onclick="go('tryon')">جربيها افتراضياً</button></div></div><p class="muted">هذه صورة إلهام توضيحية. ربط الاقتراحات بقطع خزانتك والذكاء الاصطناعي الحقيقي يحتاج إعداد خدمات خلفية.</p></div></section>
+
+<section class="page" id="page-studio"><div class="eyebrow">OUTFIT STUDIO</div><h1>استوديو التنسيق</h1><p class="muted">كوّني إطلالتك وقارني بين اختياراتك.</p><div class="panel"><h2>لوحة الإطلالة</h2><div class="grid"><div class="card"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=400"><div class="card-body">القطعة العلوية</div></div><div class="card"><img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400"><div class="card-body">البنطلون</div></div><div class="card"><img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400"><div class="card-body">الحذاء</div></div></div><p class="muted">نسخة أولية للوحة التنسيق. السحب والإفلات وتبديل القطع المتقدم يمكن إضافتهما في مرحلة التطوير التالية.</p><button class="btn" onclick="toast('تم حفظ لوحة التنسيق التجريبية')">حفظ اللوحة</button></div></section>
+
+<section class="page" id="page-tryon"><div class="eyebrow">VIRTUAL FITTING ROOM</div><h1>غرفة التجربة</h1><p class="muted">اختاري شخصية افتراضية لعرض فكرة التجربة.</p><div class="two"><div class="avatar"><img id="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700&q=85" alt="شخصية افتراضية"></div><div class="panel"><h2>اختاري الشخصية</h2><button class="btn secondary" style="width:100%;margin:5px 0" onclick="avatar(0)">الشخصية الأولى</button><button class="btn secondary" style="width:100%;margin:5px 0" onclick="avatar(1)">الشخصية الثانية</button><button class="btn secondary" style="width:100%;margin:5px 0" onclick="avatar(2)">الشخصية الثالثة</button><p class="muted">التجربة الافتراضية الحقيقية تحتاج ربط محرك متخصص لعرض الملابس على الشخصية. هذه الشاشة حالياً واجهة تمهيدية.</p></div></div></section>
+
+<section class="page" id="page-calendar"><div class="eyebrow">OUTFIT PLANNER</div><h1>تقويمي</h1><p class="muted">خططي لإطلالات أيامك مسبقاً.</p><div class="panel"><label>اختاري التاريخ</label><input type="date" class="field" id="date"><label>المناسبة</label><input class="field" id="event" placeholder="مثلاً: طلعة مع صديقاتي"><button class="btn" onclick="plan()">حفظ الموعد</button><div id="plans" class="muted" style="margin-top:15px"></div></div></section>
+<section class="page" id="page-favorites"><div class="eyebrow">SAVED LOOKS</div><h1>المفضلة ♡</h1><div id="savedLooks" class="muted">لم تحفظي أي إطلالة بعد.</div></section>
+<section class="page" id="page-profile"><div class="eyebrow">YOUR ACCOUNT</div><h1>حسابي</h1><div class="panel"><h2>تفضيلاتك</h2><label>الاسم</label><input class="field" placeholder="اسمك"><label>ستايلك المفضل</label><select class="field"><option>كاجوال أنيق</option><option>كلاسيك</option><option>أنثوي</option><option>رسمي</option></select><label>اللغة</label><select class="field"><option>العربية</option><option>English</option></select><button class="btn" onclick="toast('تم حفظ تفضيلاتك على هذا الجهاز')">حفظ التفضيلات</button></div></section>
+
+<section class="page" id="page-gallery">
+  <div class="eyebrow">LEBSETI STYLE COLLECTION</div>
+  <h1>معرض الأزياء والتنسيقات</h1>
+  <p class="muted">اكتشفي قطعاً وأطقمًا ملهمة لكل فصول السنة، واحفظي التنسيقات التي تحبينها.</p>
+  <div class="chips season-chips">
+    <button class="chip active" onclick="filterGallery('الكل',this)">كل الفصول</button>
+    <button class="chip" onclick="filterGallery('الربيع',this)">🌸 الربيع</button>
+    <button class="chip" onclick="filterGallery('الصيف',this)">☀️ الصيف</button>
+    <button class="chip" onclick="filterGallery('الخريف',this)">🍂 الخريف</button>
+    <button class="chip" onclick="filterGallery('الشتاء',this)">❄️ الشتاء</button>
+  </div>
+  <div class="chips">
+    <button class="chip active" onclick="filterGalleryType('الكل',this)">الكل</button>
+    <button class="chip" onclick="filterGalleryType('قطع',this)">قطع منفردة</button>
+    <button class="chip" onclick="filterGalleryType('تنسيق كامل',this)">تنسيقات كاملة</button>
+  </div>
+  <div class="gallery-grid" id="gallery-grid">
+    <article class="gallery-card" data-season="الربيع" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&auto=format&fit=crop&q=85" alt="تنسيق ربيعي"><div class="gallery-info"><b>إطلالة ربيعية ناعمة</b><span>ألوان فاتحة • كاجوال أنيق</span><button onclick="saveGallery('إطلالة ربيعية ناعمة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الربيع" data-type="قطع"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop&q=85" alt="أزياء ربيعية"><div class="gallery-info"><b>قطع ربيعية متنوعة</b><span>قمصان وطبقات خفيفة</span><button onclick="saveGallery('قطع ربيعية متنوعة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الربيع" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&auto=format&fit=crop&q=85" alt="تنسيق عصري"><div class="gallery-info"><b>ستايل المدينة</b><span>عملي وعصري</span><button onclick="saveGallery('ستايل المدينة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الصيف" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&auto=format&fit=crop&q=85" alt="إطلالة صيفية"><div class="gallery-info"><b>إطلالة صيفية خفيفة</b><span>ألوان مشرقة • نهاري</span><button onclick="saveGallery('إطلالة صيفية خفيفة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الصيف" data-type="قطع"><img loading="lazy" src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=700&auto=format&fit=crop&q=85" alt="قطع صيفية"><div class="gallery-info"><b>قطع صيفية</b><span>فساتين وأطقم خفيفة</span><button onclick="saveGallery('قطع صيفية')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الصيف" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&auto=format&fit=crop&q=85" alt="لوك صيفي"><div class="gallery-info"><b>لوك عطلة صيفية</b><span>مريح وأنثوي</span><button onclick="saveGallery('لوك عطلة صيفية')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الخريف" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=700&auto=format&fit=crop&q=85" alt="تنسيق خريفي"><div class="gallery-info"><b>خريف بدرجات دافئة</b><span>بني وبيج • طبقات</span><button onclick="saveGallery('خريف بدرجات دافئة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الخريف" data-type="قطع"><img loading="lazy" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&auto=format&fit=crop&q=85" alt="قطع خريفية"><div class="gallery-info"><b>جاكيتات ومعاطف خفيفة</b><span>أساسيات الخريف</span><button onclick="saveGallery('جاكيتات ومعاطف خفيفة')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الخريف" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&auto=format&fit=crop&q=85" alt="أناقة خريفية"><div class="gallery-info"><b>أناقة يومية</b><span>كاجوال مرتب</span><button onclick="saveGallery('أناقة يومية')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الشتاء" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1548624149-f1f4e1b4b5b5?w=700&auto=format&fit=crop&q=85" alt="تنسيق شتوي"><div class="gallery-info"><b>شتاء أنيق</b><span>معطف • كنزة • بوت</span><button onclick="saveGallery('شتاء أنيق')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الشتاء" data-type="قطع"><img loading="lazy" src="https://images.unsplash.com/photo-1544441893-675973e31985?w=700&auto=format&fit=crop&q=85" alt="كنزات شتوية"><div class="gallery-info"><b>كنزات شتوية</b><span>ملمس دافئ وناعم</span><button onclick="saveGallery('كنزات شتوية')">♡ حفظ بالمفضلة</button></div></article>
+    <article class="gallery-card" data-season="الشتاء" data-type="تنسيق كامل"><img loading="lazy" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop&q=85" alt="لوك شتوي"><div class="gallery-info"><b>لوك شتوي يومي</b><span>طبقات بألوان محايدة</span><button onclick="saveGallery('لوك شتوي يومي')">♡ حفظ بالمفضلة</button></div></article>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:12px">الصور تُحمّل من الإنترنت وقد تحتاج إلى اتصال لعرضها.</p>
+</section>
+
+
+<section class="page" id="page-search">
+ <div class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</div>
+ <h1>احكي لنا شو ببالك ✨</h1>
+ <p class="muted">اكتبي وصف اللبسة اللي بدك إياها، أو احكيلنا عن القطعة الموجودة عندك، وبنقترح عليك تنسيقات مناسبة.</p>
+ <div class="search-panel">
+  <label for="style-query">وصف الإطلالة</label>
+  <textarea id="style-query" rows="3" placeholder="مثلاً: بدي لبسة شتوية للجامعة، مرتبة ومريحة، بألوان البيج والأسود..."></textarea>
+  <div class="search-fields">
+   <div><label for="style-season">الفصل</label><select id="style-season"><option value="الكل">كل الفصول</option><option>الربيع</option><option>الصيف</option><option>الخريف</option><option>الشتاء</option></select></div>
+   <div><label for="style-occasion">المناسبة</label><select id="style-occasion"><option value="أي مناسبة">أي مناسبة</option><option>جامعة</option><option>دوام</option><option>طلعة</option><option>سهرة</option><option>مناسبة رسمية</option></select></div>
+   <div><label for="style-vibe">الستايل</label><select id="style-vibe"><option value="أي ستايل">أي ستايل</option><option>كاجوال</option><option>ناعم وأنثوي</option><option>رسمي</option><option>رياضي</option><option>فخم</option></select></div>
+  </div>
+  <button class="btn" onclick="generateStyleIdeas()">اقترحي عليّ إطلالات ✨</button>
+  <p class="search-note">تقدري تكتبي باللهجة العادية، وتضيفي الألوان أو القطع اللي عندك.</p>
+  <div style="border-top:1px solid var(--line);margin-top:20px;padding-top:18px">
+   <b style="font-size:15px">🔎 بحث مباشر من الإنترنت</b>
+   <p class="muted" style="margin:6px 0 12px">ابحثي عن نفس طلبك في نتائج الويب والصور والتسوّق ومواقع الإلهام، من أكثر من مصدر.</p>
+   <div class="search-web-actions" style="display:flex;gap:9px;flex-wrap:wrap">
+    <button class="btn small" onclick="searchWeb('shopping')">متاجر وأسعار</button>
+    <button class="btn secondary small" onclick="searchWeb('images')">صور وتنسيقات</button>
+    <button class="btn secondary small" onclick="searchWeb('pinterest')">Pinterest</button>
+    <button class="btn secondary small" onclick="searchWeb('web')">بحث شامل</button>
+   </div>
+   <p class="search-note">النتائج تظهر هنا من محرك بحث الإنترنت بعد نشر الموقع وإضافة مفتاح البحث إلى إعدادات الخادم.</p>
+  </div>
+ </div>
+ <div id="search-live-results" class="style-results" aria-live="polite"></div>
+ <div id="style-results" class="style-results" aria-live="polite"></div>
+</section>
+
+</main></div>
+<nav class="bottom"><button onclick="go('home')"><span>⌂</span>الرئيسية</button><button onclick="go('wardrobe')"><span>♧</span>خزانتي</button><button onclick="go('stylist')"><span>✧</span>نسقي</button><button onclick="go('tryon')"><span>♙</span>التجربة</button><button onclick="go('favorites')"><span>♡</span>المفضلة</button></nav>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const pages=['home','wardrobe','add','stylist','studio','tryon','calendar','favorites','profile','gallery','search'];
+function go(p){pages.forEach(x=>document.getElementById('page-'+x)?.classList.toggle('active',x===p));document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo({top:0,behavior:'smooth'})}
+
+let gallerySeason='الكل', galleryType='الكل';
+function applyGalleryFilters(){
+ document.querySelectorAll('#gallery-grid .gallery-card').forEach(card=>{
+  const okSeason=gallerySeason==='الكل'||card.dataset.season===gallerySeason;
+  const okType=galleryType==='الكل'||card.dataset.type===galleryType;
+  card.style.display=okSeason&&okType?'':'none';
+ });
+}
+function filterGallery(v,b){gallerySeason=v;b.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');applyGalleryFilters();}
+function filterGalleryType(v,b){galleryType=v;b.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');applyGalleryFilters();}
+function saveGallery(name){
+ let saved=JSON.parse(localStorage.getItem('lebsetiGalleryFavorites')||'[]');
+ if(!saved.includes(name)){saved.push(name);localStorage.setItem('lebsetiGalleryFavorites',JSON.stringify(saved));toast('تم حفظ '+name+' بالمفضلة');}
+ else toast('التنسيق محفوظ مسبقاً');
+}
+
+
+const styleIdeas = [
+ {title:'كاجوال يومي مرتب',season:['الربيع','الخريف'],occasion:['جامعة','دوام','طلعة'],vibe:['كاجوال'],colors:['بيج','أبيض','أسود'],desc:'قميص أو تيشيرت بسيط مع بنطلون مستقيم، سنيكرز أوف وايت وشنطة كتف.',img:'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&auto=format&fit=crop&q=85'},
+ {title:'أناقة شتوية دافئة',season:['الشتاء'],occasion:['جامعة','دوام','طلعة'],vibe:['كاجوال','ناعم وأنثوي'],colors:['بيج','بني','أسود'],desc:'كنزة ناعمة مع معطف طويل وبنطلون واسع وبوت. أضيفي شال بلون دافئ.',img:'https://images.unsplash.com/photo-1548624149-f1f4e1b4b5b5?w=700&auto=format&fit=crop&q=85'},
+ {title:'لوك صيفي خفيف',season:['الصيف'],occasion:['طلعة','جامعة'],vibe:['كاجوال','ناعم وأنثوي'],colors:['أبيض','بيج','ألوان فاتحة'],desc:'طقم كتان أو فستان خفيف مع صندل بسيط وشنطة صغيرة.',img:'https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=700&auto=format&fit=crop&q=85'},
+ {title:'إطلالة خريفية أنثوية',season:['الخريف'],occasion:['طلعة','دوام'],vibe:['ناعم وأنثوي','كاجوال'],colors:['بني','بيج','خمري'],desc:'كارديغان أو جاكيت خفيف مع توب سادة وبنطلون جينز وحذاء مغلق.',img:'https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=700&auto=format&fit=crop&q=85'},
+ {title:'سهرة سوداء أنيقة',season:['الربيع','الصيف','الخريف','الشتاء'],occasion:['سهرة','مناسبة رسمية'],vibe:['فخم','ناعم وأنثوي'],colors:['أسود'],desc:'فستان أسود أو بلوزة ساتان مع بنطلون أنيق، كعب وإكسسوارات بسيطة.',img:'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700&auto=format&fit=crop&q=85'},
+ {title:'ستايل رسمي أنيق',season:['الربيع','الخريف','الشتاء'],occasion:['دوام','مناسبة رسمية'],vibe:['رسمي','فخم'],colors:['أسود','أبيض','بيج'],desc:'بليزر مرتب مع قميص وبنطلون قماش مستقيم وحذاء كلاسيكي.',img:'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=700&auto=format&fit=crop&q=85'},
+ {title:'إطلالة رياضية مريحة',season:['الربيع','الصيف','الخريف'],occasion:['جامعة','طلعة'],vibe:['رياضي','كاجوال'],colors:['أسود','أبيض','رمادي'],desc:'بنطلون رياضي مستقيم مع تيشيرت وسنيكرز مريح وجاكيت خفيف عند الحاجة.',img:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700&auto=format&fit=crop&q=85'},
+ {title:'لوك ناعم بألوان فاتحة',season:['الربيع','الصيف'],occasion:['طلعة','جامعة'],vibe:['ناعم وأنثوي'],colors:['أبيض','بيج','وردي'],desc:'بلوزة ناعمة مع تنورة أو بنطلون فاتح، حذاء بسيط وشنطة صغيرة.',img:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700&auto=format&fit=crop&q=85'}
+];
+function generateStyleIdeas(){
+ const q=(document.getElementById('style-query').value||'').trim();
+ const season=document.getElementById('style-season').value;
+ const occasion=document.getElementById('style-occasion').value;
+ const vibe=document.getElementById('style-vibe').value;
+ const words=q.toLowerCase();
+ const colors=['بيج','أسود','أبيض','بني','خمري','أزرق','وردي','رمادي'];
+ const wantedColors=colors.filter(c=>words.includes(c));
+ let list=styleIdeas.map(item=>{
+  let score=0;
+  if(season!=='الكل'&&item.season.includes(season))score+=3;
+  if(occasion!=='أي مناسبة'&&item.occasion.includes(occasion))score+=3;
+  if(vibe!=='أي ستايل'&&item.vibe.includes(vibe))score+=3;
+  wantedColors.forEach(c=>{if(item.colors.includes(c))score+=2;});
+  if((words.includes('شتو')||words.includes('برد'))&&item.season.includes('الشتاء'))score+=4;
+  if((words.includes('صيف')||words.includes('حر'))&&item.season.includes('الصيف'))score+=4;
+  if(words.includes('جامع')&&item.occasion.includes('جامعة'))score+=3;
+  if(words.includes('سهرة')&&item.occasion.includes('سهرة'))score+=4;
+  if(words.includes('رسمي')&&item.vibe.includes('رسمي'))score+=3;
+  if(words.includes('رياض')&&item.vibe.includes('رياضي'))score+=3;
+  return {...item,score};
+ }).sort((a,b)=>b.score-a.score).slice(0,3);
+ if(!q&&season==='الكل'&&occasion==='أي مناسبة'&&vibe==='أي ستايل')list=styleIdeas.slice(0,3);
+ const results=document.getElementById('style-results');
+ results.innerHTML='<h2>اقتراحات ممكن تعجبك ✨</h2><p class="muted">رتبنا الاقتراحات حسب وصفك واختياراتك. هاي نسخة تجريبية تعتمد على قواعد محلية، وليست بعدُ محرك ذكاء اصطناعي متصل بخدمة خارجية.</p><div class="idea-grid">'+list.map(x=>'<article class="idea-card"><img loading="lazy" src="'+x.img+'" alt=""><div class="idea-copy"><b>'+x.title+'</b><p>'+x.desc+'</p><p>ألوان مقترحة: '+x.colors.join('، ')+'</p><button class="save-idea" data-title="'+x.title+'">♡ احفظي التنسيق</button></div></article>').join('')+'</div>'; results.querySelectorAll('.save-idea').forEach(b=>b.addEventListener('click',()=>saveGallery(b.dataset.title)));
+}
+
+
+async function searchWeb(source){
+ const q=(document.getElementById('style-query').value||'').trim();
+ const season=document.getElementById('style-season').value;
+ const occasion=document.getElementById('style-occasion').value;
+ const vibe=document.getElementById('style-vibe').value;
+ if(!q && season==='الكل' && occasion==='أي مناسبة' && vibe==='أي ستايل'){toast('اكتبي وصف اللبسة أولاً حتى نبحث عنها');return;}
+ const terms=[q,season!=='الكل'?season+' ': '',occasion!=='أي مناسبة'?occasion+' ': '',vibe!=='أي ستايل'?vibe+' ': ''].join(' ').trim();
+ if(source==='pinterest'){
+  window.open('https://www.pinterest.com/search/pins/?q='+encodeURIComponent(terms+' ملابس أزياء تنسيق'),'_blank','noopener');
+  return;
+ }
+ let query=terms;
+ if(source==='shopping')query += ' ملابس تسوق شراء أسعار متجر';
+ const type=source==='images'?'images':'web';
+ const host=document.getElementById('search-live-results');
+ host.innerHTML='<p class="muted">جاري البحث في الإنترنت عن: '+escapeHTML(terms)+' ...</p>';
+ try{
+  const response=await fetch('/api/search?type='+encodeURIComponent(type)+'&q='+encodeURIComponent(query));
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'تعذّر البحث حالياً.');
+  renderLiveResults(data,source);
+ }catch(error){
+  host.innerHTML='<div class="panel"><b>البحث المباشر غير متاح حالياً</b><p class="muted">'+escapeHTML(error.message||'تأكدي من نشر الموقع على Vercel وإضافة مفتاح البحث BRAVE_API_KEY في إعدادات المشروع.')+'</p><p class="search-note">إذا كنتِ تفتحين الملف على جهازك مباشرة، فلن يعمل /api/search إلا بعد نشر المشروع على الاستضافة.</p></div>';
+ }
+}
+function escapeHTML(value){return String(value||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderLiveResults(data,source){
+ const host=document.getElementById('search-live-results');
+ const results=data.results||[];
+ const heading=source==='images'?'صور من الإنترنت':source==='shopping'?'نتائج تسوّق ومتاجر':'نتائج البحث من الإنترنت';
+ if(!results.length){host.innerHTML='<h2>'+heading+'</h2><p class="muted">ما لقينا نتائج مناسبة بهالوصف. جرّبي كلمات أبسط أو وصفاً مختلفاً.</p>';return;}
+ const grid=document.createElement('div');grid.className='live-results-grid';
+ results.forEach(item=>{
+  const card=document.createElement('article');card.className='live-result';
+  if(source==='images'&&item.image){const img=document.createElement('img');img.loading='lazy';img.alt=item.title||'صورة ملابس';img.src=item.image;card.appendChild(img);}
+  const body=document.createElement('div');body.className='live-result-body';
+  const origin=document.createElement('div');origin.className='live-source';origin.textContent=item.source||'مصدر من الإنترنت';body.appendChild(origin);
+  const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'افتحي النتيجة';body.appendChild(link);
+  if(item.description){const desc=document.createElement('p');desc.textContent=item.description;body.appendChild(desc);}
+  card.appendChild(body);grid.appendChild(card);
+ });
+ host.innerHTML='<h2>'+heading+' ✨</h2><p class="muted">نتائج البحث عن: '+escapeHTML(data.query)+' — افتحي المصدر الأصلي للتأكد من التفاصيل والأسعار.</p>';
+ host.appendChild(grid);
+}
+
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2400)}
+function filter(c,b){document.querySelectorAll('.chips .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('#clothes .card').forEach(x=>x.style.display=c==='الكل'||x.dataset.cat===c?'':'none')}
+function preview(input){let f=input.files[0];if(!f)return;let r=new FileReader();r.onload=e=>{let im=document.getElementById('preview');im.src=e.target.result;im.style.display='block'};r.readAsDataURL(f)}
+function addItem(){let f=document.getElementById('file').files[0],name=document.getElementById('name').value.trim();if(!name||!f){toast('أضيفي صورة واكتبي اسم القطعة أولاً');return}let reader=new FileReader();reader.onload=e=>{let card=document.createElement('div');card.className='card';card.dataset.cat=document.getElementById('cat').value;card.innerHTML='<img alt="قطعة ملابس"><div class="card-body"><b></b><p></p></div>';card.querySelector('img').src=e.target.result;card.querySelector('b').textContent=name;card.querySelector('p').textContent=document.getElementById('cat').value+' · '+document.getElementById('color').value;document.getElementById('clothes').prepend(card);document.getElementById('itemCount').textContent=document.querySelectorAll('#clothes .card').length;document.getElementById('name').value='';document.getElementById('file').value='';document.getElementById('preview').style.display='none';go('wardrobe');toast('تمت إضافة القطعة إلى خزانة هذا المتصفح')};reader.readAsDataURL(f)}
+function generate(){let o=document.getElementById('occasion').value,s=document.getElementById('style').value,w=document.getElementById('weather').value;document.getElementById('resultTitle').textContent=s+' · '+o;document.getElementById('resultText').textContent='اقتراح إلهام لمناسبة '+o+'، بأسلوب '+s+' ومناسب لموسم '+w+'.';document.getElementById('result').style.display='block';document.getElementById('result').scrollIntoView({behavior:'smooth'})}
+let favorites=0;
+function saveLook(){favorites++;document.getElementById('favCount').textContent=favorites;let d=document.createElement('div');d.className='panel';d.textContent=document.getElementById('resultTitle').textContent+' — '+document.getElementById('resultText').textContent;let box=document.getElementById('savedLooks');if(box.textContent.includes('لم تحفظي'))box.textContent='';box.appendChild(d);toast('تم حفظ الإطلالة في المفضلة')}
+function avatar(i){let a=['photo-1534528741775-53994a69daeb','photo-1524504388940-b1c1722653e1','photo-1529139574466-a303027c1d8b'];document.getElementById('avatar').src='https://images.unsplash.com/'+a[i]+'?w=700&q=85'}
+function plan(){let d=document.getElementById('date').value,e=document.getElementById('event').value;if(!d||!e){toast('اختاري التاريخ واكتبي المناسبة');return}let p=document.createElement('p');p.textContent=d+' — '+e;document.getElementById('plans').appendChild(p);document.getElementById('date').value='';document.getElementById('event').value='';toast('تمت إضافة الموعد')}
+</script>
+</body></html>
